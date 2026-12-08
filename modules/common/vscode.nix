@@ -43,6 +43,24 @@ let
     arch = claudeCodeArch;
     sha256 = claudeCodeSha256;
   };
+
+  # ms-vscode.cpptools ships native binaries (cpptools, debugAdapters). On
+  # Linux the nixpkgs build patches them to run on NixOS. Neither nixpkgs nor
+  # nix-vscode-extensions offers it on x86_64-darwin, so the MacBook fetches
+  # the darwin-x64 VSIX directly (macOS binaries need no patching). Bump the
+  # same way as claude-code above, with publisher ms-vscode and
+  # targetPlatform=darwin-x64.
+  cpptools =
+    if pkgs.stdenv.isLinux then
+      pkgs.vscode-extensions.ms-vscode.cpptools
+    else
+      pkgs.vscode-utils.extensionFromVscodeMarketplace {
+        publisher = "ms-vscode";
+        name = "cpptools";
+        version = "1.31.5";
+        arch = "darwin-x64";
+        sha256 = "0jaq7s4ad9jkgb00bqnbp63z1hykph7jrxy589dw157cbkjj49py";
+      };
 in
 {
   programs.vscode = {
@@ -71,6 +89,10 @@ in
           # davidanson.vscode-markdownlint
           github.vscode-github-actions
           hashicorp.terraform
+          # C/C++: the extension pack is only a manifest; with an immutable
+          # extensions dir its members are not auto-installed, so list them.
+          ms-vscode.cpptools-extension-pack
+          ms-vscode.cmake-tools
           oderwat.indent-rainbow
           pkief.material-icon-theme
           redhat.vscode-yaml
@@ -95,8 +117,12 @@ in
           ms-python.debugpy
           ms-python.python
           ms-vscode-remote.remote-ssh
+          ms-vscode.cpptools-themes # member of cpptools-extension-pack
         ])
-        ++ [ claudeCode ];
+        ++ [
+          claudeCode
+          cpptools
+        ];
 
       keybindings = [
         {
