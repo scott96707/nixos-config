@@ -32,6 +32,8 @@ in
 
       # Tell Git to use SSH for signing
       gpg.format = "ssh";
+      # Lets `git log --show-signature` verify SSH signatures locally.
+      gpg.ssh.allowedSignersFile = "${import ../common/git-allowed-signers.nix { inherit pkgs; }}";
 
       # Tell git to use a "Verified badge" on commits
       commit.verbose = true;
