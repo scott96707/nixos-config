@@ -30,6 +30,7 @@
 
   home.packages = with pkgs; [
     age
+    claude-code
     direnv
     nix-direnv
     gcc

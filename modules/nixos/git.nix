@@ -57,4 +57,12 @@ in
       key = "~/.ssh/id_ed25519.pub";
     };
   };
+
+  # GitHub CLI, for opening PRs from the terminal. Clones and pushes over SSH,
+  # matching the git@github.com remotes used everywhere else. Log in once with
+  # `gh auth login` after rebuilding; the token lives in ~/.config/gh/hosts.yml.
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "ssh";
+  };
 }
