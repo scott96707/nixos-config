@@ -47,12 +47,6 @@
         cores = 0;
       };
 
-      # Background NixOS VM (launchd-managed) that builds x86_64-linux
-      # derivations for us. This Mac is Intel, so the VM runs the same arch
-      # natively (no emulation) -- needed for flakes whose devShell is
-      # pinned to x86_64-linux, e.g. ~/projects/forgeline.
-      nix.linux-builder.enable = true;
-
       # Script to pickup apps Nix installs and place them in /Applications/Nix so that they're easy to find
       system.activationScripts.applications.text =
         let
