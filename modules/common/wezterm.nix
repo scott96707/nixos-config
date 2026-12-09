@@ -45,6 +45,11 @@
         { key = 'RightArrow', mods = 'OPT', action = act.SendString '\x1bf' },
 
         -- Panes. Navigation between panes is builtin: CTRL+SHIFT+arrows.
+        -- Also bind OPT+CMD+arrows (macOS) for the same navigation.
+        { key = 'LeftArrow', mods = 'OPT|CMD', action = act.ActivatePaneDirection 'Left' },
+        { key = 'RightArrow', mods = 'OPT|CMD', action = act.ActivatePaneDirection 'Right' },
+        { key = 'UpArrow', mods = 'OPT|CMD', action = act.ActivatePaneDirection 'Up' },
+        { key = 'DownArrow', mods = 'OPT|CMD', action = act.ActivatePaneDirection 'Down' },
         { key = 'd', mods = mod, action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
         { key = 'e', mods = mod, action = act.SplitVertical { domain = 'CurrentPaneDomain' } },
         { key = 'z', mods = mod, action = act.TogglePaneZoomState },
