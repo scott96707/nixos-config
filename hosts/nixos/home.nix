@@ -31,8 +31,6 @@
   home.packages = with pkgs; [
     age
     claude-code
-    direnv
-    nix-direnv
     gcc
     godot_4
     iptables
@@ -47,11 +45,6 @@
     wl-clipboard
     yt-dlp
   ];
-
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
 
   # Disable Gnome donation reminder
   dconf.settings = {

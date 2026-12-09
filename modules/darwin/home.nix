@@ -50,6 +50,7 @@
 
     # Packages for the Mac
     home.packages = with pkgs; [
+      claude-code
       fd
       htop
       jq

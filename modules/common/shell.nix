@@ -12,9 +12,14 @@
       # Disable bell
       setopt NO_BEEP
       unsetopt BEEP
-
-      eval "$(direnv hook zsh)"
     '';
+  };
+
+  # Installs direnv and hooks it into zsh (enableZshIntegration defaults on
+  # when programs.zsh is enabled). nix-direnv caches `use flake` shells.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 
   programs.starship = {
